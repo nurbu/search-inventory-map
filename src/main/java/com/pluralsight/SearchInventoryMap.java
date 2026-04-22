@@ -14,14 +14,24 @@ public class SearchInventoryMap {
         // this method loads product objects into inventory
         loadInventory();
         Scanner scanner = new Scanner(System.in);
-        System.out.print("What item # are you interested in? ");
-        int id = scanner.nextInt();
-        Product matchedProduct = inventory.get(id);
-        if (matchedProduct == null) {
-            System.out.println("We don't carry that product");
-        } else {
-            System.out.printf("We carry %s and the price is $%.2f",
-                    matchedProduct.getName(), matchedProduct.getPrice());
+        boolean isDone = false;
+        while (!isDone) {
+            System.out.print("What item # are you interested in? ");
+            int id = scanner.nextInt();
+            Product matchedProduct = inventory.get(id);
+            if (matchedProduct == null) {
+                System.out.println("We don't carry that product");
+            } else {
+                System.out.printf("We carry %s and the price is $%.2f",
+                        matchedProduct.getName(), matchedProduct.getPrice());
+            }
+            System.out.print("\nDo you want to search again (y/n) ?: ");
+            char choice = scanner.next().charAt(0);
+            if (choice == 'n' || choice == 'N') {
+                isDone = true;
+                System.out.println("Have a nice day!");
+            }
+            System.out.println();
         }
     }
 
