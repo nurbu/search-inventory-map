@@ -26,11 +26,12 @@ public class SearchInventoryMap {
     }
 
     private static void loadInventory() {
-
+        // Gets info from "inventory.csv" and puts it into our static ArrayList
         try {
             BufferedReader reader = new BufferedReader(new FileReader("inventory.csv"));
             String line;
             while ((line = reader.readLine()) != null) {
+                // Makes sure to take out extra quotations before splitting our line.
                 if (line.charAt(0) == '"') {
                     line = line.substring(1, line.length() - 1);
                     line = line.replace("\"\"", "\"");
