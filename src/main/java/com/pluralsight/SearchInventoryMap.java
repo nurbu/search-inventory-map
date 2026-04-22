@@ -15,6 +15,9 @@ public class SearchInventoryMap {
         loadInventory();
         Scanner scanner = new Scanner(System.in);
         boolean isDone = false;
+
+        // Allows for search of multiple products.
+
         while (!isDone) {
             System.out.print("What item # are you interested in? ");
             int id = scanner.nextInt();
